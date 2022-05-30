@@ -1,20 +1,53 @@
 This document covers advanced use for itty.bitty
 
-## Advanced
+# Creating Content
 
-**Handcrafted HTML files**
+### Handcrafted HTML files
 
 Drag one into the editor to convert it.
 
-**Using Codepen.io (Pro Accounts)**
+### Using Codepen.io (Pro Accounts)
 
-Paste a codepen URL into the editor. Get started with a [template](https://codepen.io/pen?template=MXgrEr) or look at [some samples](https://codepen.io/collection/XprVQL/). This must be a Pro account to work.
+Paste a codepen URL into the editor. Get started with a [template](https://codepen.io/pen?template=MXgrEr) or look at [some samples](https://codepen.io/collection/XprVQL/). 
+**This must be a Pro account to work.**
       
-**Hosting**
+# Hosting Content
 
+### Domain Forwarding
 One simple way to host is to [forward a domain](https://support.google.com/domains/answer/4522141?hl=en). Just paste the itty.bitty url in the redirect.
 
-## Generating links programmatically
+### Shortlinks and Twitter
+Most shortlink providers (and Twitter shortlinks) can serve as a host, but note that they may have a size limit.
+
+
+# Size Limits
+
+While most sites support 2000 bytes, some can handle more.
+Maximum sizes for links in various apps & Browsers (approximate, size in bytes)
+
+| App	 | Max bytes | Notes|
+| - | - | - |
+| Twitter    | 4,088	|
+| Slack	 | 4,000	|
+| Discord	 | 4,000	|
+| iMessage	 | 4,000	| URLs with more than 300 nonbreaking characters in a row will be split.<br>LZMA compression usually fixes this, but raw data urls may fail. |
+| QR Code	 | 2,953	|
+| Bitly	 | 2,048	|
+| Browser		
+| Google Chrome	(win)  | 32,779|
+| (mac)  | Lots	| Only 32,775 in url bar |
+| Firefox	 | >64,000	|
+| Microsoft IE 11	 | 4,043 |	Only shows 2,083 |
+| Microsoft Edge	 | 2,083 |	Anything over 2083 will fail |
+| Android	 | 8,192	|
+| Safari | 	Lots	| Only shows 5211 |
+
+
+
+# Generating links programmatically
+Because they use standard formats, you can generate and decode itty.bitty links from the command line
+
+
 Encoding (Mac)
 
 ```echo -n 'hello world' | lzma -9 | base64 | xargs -0 printf "https://itty.bitty.site/#/%s\n"```
@@ -48,32 +81,9 @@ Decoding (Win Git/WSL)
 `echo -n "[URL]" | sed 's/^.*#[^\/]*\///g' | base64 -d | xz --format=lzma -d`  
 
 
-**Size Limits**
-
-While most sites support 2000 bytes, some can handle more.
-Maximum sizes for links in various apps & Browsers (approximate, size in bytes)
-
-| App	 | Max bytes | Notes|
-| - | - | - |
-| Twitter    | 4,088	|
-| Slack	 | 4,000	|
-| Discord	 | 4,000	|
-| iMessage	 | 4,000	| URLs with more than 300 nonbreaking characters in a row will be split.<br>LZMA compression usually fixes this, but raw data urls may fail. |
-| QR Code	 | 2,953	|
-| Bitly	 | 2,048	|
-| Browser		
-| Google Chrome	(win)  | 32,779|
-| (mac)  | Lots	| Only 32,775 in url bar |
-| Firefox	 | >64,000	|
-| Microsoft IE 11	 | 4,043 |	Only shows 2,083 |
-| Microsoft Edge	 | 2,083 |	Anything over 2083 will fail |
-| Android	 | 8,192	|
-| Safari | 	Lots	| Only shows 5211 |
-
-
 
 # IB V.2 features (https://itty.bitty.app)
-
+These features are works in progress, and may be unstable or change. The legacy renderer is available at itty.bitty.site/v1
 
 ## Compression formats
 IB2 supports Gzip and Brotli compression. Gzip will be used in lieu of lzma if it yields a smaller result. Client side brotli _compression_ is not implemented. Compression type will be inferred from the first few bytes of data if not specified
@@ -88,17 +98,17 @@ IB2 supports Gzip and Brotli compression. Gzip will be used in lieu of lzma if i
 Encrypted content will prompt for a password before decoding. Encryption type should be specified with ```cipher=\[aes|des|...];```.
 
 
-```echo -n 'hello world' | gzip -9 | openssl enc -aes-256-cbc | base64 | xargs -0 printf "https://itty.bitty.app//data:text/plain;cipher=aes;gzip64,%s\n"```
+```echo -n 'hello world' | gzip -9 | openssl enc -aes-256-cbc | base64 | xargs -0 printf "https://itty.bitty.app/#/data:text/plain;cipher=aes;gzip64,%s\n"```
 
 
-## Open Graph metadata
+## Chat + Social media metadata (Open Graph)
 Title, description, and image can be included as path components before the # fragment. 
 If present, these will be rendered as the preview data. 
 
-```https://itty.bitty.app/Title_text/Description_text/https://example.com/image.png/#/DATA```
+```https://itty.bitty.app/Title-text/d/Description-text/https://example.com/image.png/#/DATA```
 
 An emoji can be specified in lieu of an image url:
-```https://itty.bitty.app/Title_text/Description_text/🤓#/DATA```
+```https://itty.bitty.app/Title-text/d/Description-text/🤓#/DATA```
 
 **Note: Including this metadata requires serverside rendering - the body of the content will still be rendered clientside.**
 

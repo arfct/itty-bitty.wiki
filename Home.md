@@ -33,6 +33,7 @@ Maximum sizes for links in various apps & Browsers (approximate, size in bytes)
 | iMessage	 | 4,000	| URLs with more than 300 nonbreaking characters in a row will be split.<br>LZMA compression usually fixes this, but raw data urls may fail. |
 | QR Code	 | 2,953	|
 | Bitly	 | 2,048	|
+| Tinyurl | 15,996 | 16,000 bytes and more get an error msg |
 | Browser		
 | Google Chrome	(win)  | 32,779|
 | (mac)  | Lots	| Only 32,775 in url bar |

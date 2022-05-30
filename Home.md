@@ -108,7 +108,7 @@ If present, these will be rendered as the preview data. **Note: Including this m
 * Title is the first path component. 
   * ```/TITLE-TEXT/```
 
-* `-` are converted to spaces. `--` to `-`, and `_-_` to ` - `
+* `-` are converted to spaces. `--` to `-`, and `_-_` to ` - `
 * Each subsequent field is prefixed by a single letter path component followed by slash. These can be used in arbitrary order.
   * ```/d/DESCRIPTION-TEXT/```
   * ```/i/BASE64_IMAGE_URL/```

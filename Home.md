@@ -106,9 +106,10 @@ Title, description, and image can be included as path components before the # fr
 If present, these will be rendered as the preview data. **Note: Including this metadata requires serverside rendering - the body of the content will still be rendered clientside.**
 
 * Title is the first path component. 
-* Hyphens are converted to spaces.
-* Each subsequent field is prefixed by a single letter path component followed by slash. These can be used in arbitrary order.
+  * ```/TITLE-TEXT/```
 
+* `-` are converted to spaces. `--` to `-`, and `_-_` to ` - `
+* Each subsequent field is prefixed by a single letter path component followed by slash. These can be used in arbitrary order.
   * ```/d/DESCRIPTION-TEXT/```
   * ```/i/BASE64_IMAGE_URL/```
   * ```/f/BASE64_FAVICON_URL_OR_EMOJI/```

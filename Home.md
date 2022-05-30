@@ -103,14 +103,17 @@ Encrypted content will prompt for a password before decoding. Encryption type sh
 
 ## Chat + Social media metadata (Open Graph)
 Title, description, and image can be included as path components before the # fragment. 
-If present, these will be rendered as the preview data. 
+If present, these will be rendered as the preview data. **Note: Including this metadata requires serverside rendering - the body of the content will still be rendered clientside.**
 
-```https://itty.bitty.app/Title-text/d/Description-text/https://example.com/image.png/#/DATA```
+* Title is the first path component. 
+* Hyphens are converted to spaces.
+* Each subsequent field is prefixed by a single letter path component followed by slash. These can be used in arbitrary order.
 
-An emoji can be specified in lieu of an image url:
-```https://itty.bitty.app/Title-text/d/Description-text/🤓#/DATA```
+  * ```/d/DESCRIPTION-TEXT/```
+  * ```/i/BASE64_IMAGE_URL/```
+  * ```/f/BASE64_FAVICON_URL_OR_EMOJI/```
 
-**Note: Including this metadata requires serverside rendering - the body of the content will still be rendered clientside.**
+* This set must terminate with a slash
 
 
 ## Custom data renderers

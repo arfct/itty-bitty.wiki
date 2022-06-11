@@ -81,10 +81,58 @@ Decoding (Win Git/WSL)
 
 `echo -n "[URL]" | sed 's/^.*#[^\/]*\///g' | base64 -d | xz --format=lzma -d`  
 
+# URL Structure
+
+## IB1 structure
+https:// HOST/ # [TITLE] / PAYLOAD
+
+Examples:
+* http://itty.bitty.site/#/tel://5551212
+* http://itty.bitty.site/#MyTitle/?XQAAAAIFAAAAAAAA...
+* https://itty.bitty.site/#Name.txt/data:text/plain;base64,SGkh
+
+## IB2 structure
+https:// HOST/ [HOST_METADATA/] # [CLIENT_METADATA] / PAYLOAD
+
+Examples:
+* https://itty.bitty.app/The_Raven/d/Edgar_Allan_Poe/f/😶/#/?XQAAAAIFAAA…
+
+Attributes
+* HOST - usually itty.bitty.app
+* HOST METADATA - TITLE/d/DESCRIPTION/i/IMAGE/f/FAVICON
+  * Host Metadata is sent to server edge nodes to generate opengraph data for previews.
+  * Also used to set title and favicon of rendered page
+  * Only title is inlined without a preceding letter, to aid legibility
+  * Dashes are replaced with spaces.
+
+* CLIENT METADATA - favicon[/]secrettitle
+  * Client Metadata is secret, but doesn’t yield previews.
+  * Used to set title and favicon of rendered page, overriding the above if present.
+  * Used to set name for downloaded documents
+
+* PAYLOAD - A valid URI or a data blob with a shorthand type identifier
+  * PAYLOAD format:
+    * Valid data URL (data://…;,WXA…)
+    * Shorthand prefix (representing standard data url types)
+    * Other URL scheme (iframed/forwarded)
+ 
+  * Data URLs: data:MIME_TYPE[;ATTR=VALUE…];base64,content
+    * MIME_TYPE (like "text/plain")
+    * ATTRS - key value pairs about content format
+      * format=br; (Compression format - gz: gzip, br: brotli, xz: lzma), 
+      * render=download; (Renderer, either known renderer, or url for js file)
+      * cipher=aes; (Encryption cipher type)
+      * charset=UTF-8; (Standard attribute for text)
+    * base64, - standard base64, or bxz64 (legacy designation for XZ compression. use the format ATTR instead)
 
 
-# IB V.2 features (https://itty.bitty.app)
-These features are works in progress, and may be unstable or change. The legacy renderer is available at itty.bitty.site/v1
+# IB V.1 endpoint
+
+The legacy V.1 version of itty bitty (which supports IE11) will remain available at https://itty.bitty.site/v1/
+
+# IB V.2 features
+Itty bitty V.2 uses features of newer browsers, and should work on the latest versions of each.
+These features are works in progress, and may be unstable or change. 
 
 ## Compression formats
 IB2 supports Gzip and Brotli compression. Gzip will be used in lieu of lzma if it yields a smaller result. Client side brotli _compression_ is not implemented. Compression type will be inferred from the first few bytes of data if not specified

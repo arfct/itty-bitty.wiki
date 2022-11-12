@@ -146,8 +146,7 @@ IB2 supports Gzip and Brotli compression. Gzip will be used in lieu of lzma if i
 ## Encryption
 Encrypted content will prompt for a password before decoding. Encryption type should be specified with ```cipher=\[aes|des|...];```.
 
-
-```echo -n 'hello world' | gzip -9 | openssl enc -aes-256-cbc -salt | base64 | xargs -0 printf "https://itty.bitty.app/#/data:text/plain;cipher=aes;gzip64,%s\n"```
+```echo -n 'hello world' | gzip -9 | openssl enc -aes-256-cbc -salt | base64 | xargs -0 printf "https://itty.bitty.app/#/data:text/plain;format=gz;cipher=aes;base64,%s\n"```
 
 
 ## Chat + Social media metadata (Open Graph)
